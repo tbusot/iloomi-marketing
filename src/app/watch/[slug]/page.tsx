@@ -68,7 +68,7 @@ export default async function WatchPage({ params }: PageProps) {
             </dl>
 
             <div className="mt-10">
-              <StoreBadges />
+              <StoreBadges placement={`watch_${video.slug}`} />
               <p className="mt-4 text-[15px] text-muted">
                 Your first two stories are free.{' '}
                 <Link href="/#pricing" className="font-medium text-dark-green underline underline-offset-4 hover:text-purple">

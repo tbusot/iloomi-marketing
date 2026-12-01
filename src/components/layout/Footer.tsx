@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { COMPANY_MAILING_ADDRESS } from '@/lib/company';
+import { AppStoreLink } from '@/components/ui/AppStoreLink';
 
 export function Footer() {
   return (
@@ -106,7 +107,7 @@ export function Footer() {
               Download App
             </h3>
             <div className="flex flex-col gap-3">
-              <a href="https://apps.apple.com/us/app/iloomi/id6467228839" target="_blank" rel="noopener noreferrer" className="inline-block w-fit">
+              <AppStoreLink placement="footer" className="inline-block w-fit">
                 <Image
                   src="/images/app-store-button.svg"
                   alt="Download on the App Store"
@@ -114,7 +115,7 @@ export function Footer() {
                   height={42}
                   className="h-[42px] w-auto"
                 />
-              </a>
+              </AppStoreLink>
             </div>
           </div>
         </div>

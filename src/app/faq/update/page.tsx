@@ -52,7 +52,7 @@ export default function UpdateFAQPage() {
         </ol>
 
         <div className="mt-10">
-          <StoreBadges />
+          <StoreBadges placement="faq_update" />
         </div>
 
         <div className="mt-14 space-y-8 border-t border-[#ddd6cb] pt-10">
