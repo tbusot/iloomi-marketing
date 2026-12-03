@@ -77,6 +77,11 @@ export function Footer() {
                   Frequently Asked Questions
                 </Link>
               </li>
+              <li>
+                <Link href="/support" className="text-dark-green/70 hover:text-dark-green transition-colors">
+                  Support
+                </Link>
+              </li>
             </ul>
           </div>
 
