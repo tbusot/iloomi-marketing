@@ -29,6 +29,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // Makes the share images (opengraph-image.png, twitter-image.png) absolute URLs.
+  metadataBase: new URL("https://www.iloomi.com"),
   title: "Iloomi - Keep the details before they fade",
   description: "Some moments only happen once. Iloomi helps you get the details down just by talking, and turns them into a story your family keeps forever.",
   keywords: ["life story", "family stories", "memoir", "family history", "legacy", "storytelling", "voice interview", "biography"],

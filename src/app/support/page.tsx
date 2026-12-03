@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: `${SITE_URL}/support` },
-  openGraph: { title, description, type: 'website', url: `${SITE_URL}/support` },
+  openGraph: { title, description, type: 'website', url: `${SITE_URL}/support`, images: ['/opengraph-image.png'] },
 };
 
 /** The questions people ask support most, from the same list /faq shows. */

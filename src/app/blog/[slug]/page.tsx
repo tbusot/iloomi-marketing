@@ -162,9 +162,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: 'Post Not Found | Iloomi' };
   }
 
+  const title = post.seoTitle || `${post.title} | Iloomi Blog`;
+  const description = post.seoDescription || post.excerpt;
+  const url = `https://www.iloomi.com/blog/${slug}`;
+  // The post's own photo when it has one; otherwise the site's share image.
+  const images = post.featuredImage
+    ? [{ url: urlFor(post.featuredImage).width(1200).height(630).fit('crop').quality(85).url(), width: 1200, height: 630 }]
+    : undefined;
+
   return {
-    title: post.seoTitle || `${post.title} | Iloomi Blog`,
-    description: post.seoDescription || post.excerpt,
+    title,
+    description,
+    openGraph: { title, description, type: 'article', url, ...(images && { images }) },
+    twitter: { card: 'summary_large_image', title, description, ...(images && { images }) },
   };
 }
 
