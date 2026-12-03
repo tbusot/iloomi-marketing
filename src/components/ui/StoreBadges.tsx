@@ -1,20 +1,22 @@
 import Image from 'next/image';
+import { AppStoreLink } from './AppStoreLink';
 
-export const APP_STORE_URL = 'https://apps.apple.com/us/app/iloomi/id6467228839';
 export const WEB_APP_URL = 'https://app.iloomi.com';
 export const WEB_APP_LOGIN_URL = `${WEB_APP_URL}/login`;
 
 interface StoreBadgesProps {
+  /** Where on the site the badges are, for App Store attribution and GA (e.g. "home_start"). */
+  placement: string;
   /** Badge height in px. */
   height?: number;
   className?: string;
 }
 
-export function StoreBadges({ height = 52, className = '' }: StoreBadgesProps) {
+export function StoreBadges({ placement, height = 52, className = '' }: StoreBadgesProps) {
   const width = Math.round((height * 140) / 42);
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
-      <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="inline-block w-fit">
+      <AppStoreLink placement={placement} className="inline-block w-fit">
         <Image
           src="/images/app-store-button.svg"
           alt="Download on the App Store"
@@ -22,14 +24,18 @@ export function StoreBadges({ height = 52, className = '' }: StoreBadgesProps) {
           height={height}
           style={{ height, width: 'auto' }}
         />
-      </a>
+      </AppStoreLink>
       <WebAppBadge height={height} />
       <AppStoreQr size={Math.round(height * 1.6)} />
     </div>
   );
 }
 
-/** On a computer, the App Store link as a QR code to scan with an iPhone. */
+/**
+ * On a computer, the App Store link as a QR code to scan with an iPhone.
+ * It encodes www.iloomi.com/app-ios?utm_source=qr, so scans are counted in GA
+ * and installs credited to `web-qr-app-ios` in App Store Connect.
+ */
 function AppStoreQr({ size }: { size: number }) {
   return (
     <div className="ml-2 hidden items-center gap-3 lg:flex">

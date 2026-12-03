@@ -28,7 +28,7 @@ export function StartStory() {
           ))}
         </ul>
 
-        <StoreBadges className="mt-12" />
+        <StoreBadges placement="home_start" className="mt-12" />
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Playfair_Display, Inter, Source_Serif_4 } from "next/font/google";
 import { Header, Footer } from "@/components/layout";
 import { ScrollToTop } from "@/components/ui";
+import { VisitSourceCapture } from "@/components/ui/AppStoreLink";
 import "./globals.css";
 
 const GA_MEASUREMENT_ID = "G-9STHC4N1QC";
@@ -60,6 +61,7 @@ export default function RootLayout({
         <main>{children}</main>
         <Footer />
         <ScrollToTop />
+        <VisitSourceCapture />
         {/* "Iloomi Marketing Website" stream in the Iloomi Prod GA property. Production only. */}
         {process.env.NODE_ENV === "production" && (
           <>
