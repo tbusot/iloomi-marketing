@@ -3,6 +3,8 @@ import {
   WhyNow,
   BackAndForth,
   FeatureLoops,
+  FindAnyStory,
+  TellItYourWay,
   TellItTogether,
   StorySample,
   Pricing,
@@ -18,6 +20,8 @@ export default function Home() {
       <WhyNow />
       <BackAndForth />
       <FeatureLoops />
+      <FindAnyStory />
+      <TellItYourWay />
       <TellItTogether />
       <StorySample />
       <Pricing />
