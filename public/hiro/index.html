@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hiro: Remote for Onkyo</title>
-<meta name="description" content="A calm, modern iPhone remote for Onkyo and Pioneer receivers and Sonos speakers.">
+<meta name="description" content="One volume for your Onkyo or Pioneer receiver and your Sonos speakers. A calm, hand-painted remote for iPhone.">
 <link rel="canonical" href="https://hiro.iloomi.com/">
 <meta property="og:title" content="Hiro: Remote for Onkyo">
-<meta property="og:description" content="A calm, modern iPhone remote for Onkyo and Pioneer receivers and Sonos speakers.">
+<meta property="og:description" content="One volume for your Onkyo or Pioneer receiver and your Sonos speakers. A calm, hand-painted remote for iPhone.">
 <meta property="og:url" content="https://hiro.iloomi.com/">
 <meta property="og:image" content="https://hiro.iloomi.com/hiro/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#111112">
+<meta name="theme-color" content="#f3f1eb">
 <link rel="icon" href="/hiro/icon.png">
 <link rel="apple-touch-icon" href="/hiro/icon.png">
 <link rel="stylesheet" href="/hiro/style.css">
@@ -19,7 +19,7 @@
 <body>
 <header class="wrap">
 <nav aria-label="Main">
-<a class="home" href="/"><img src="/hiro/enso.webp" alt="" width="34" height="34">Hiro</a>
+<a class="home" href="/"><img src="/hiro/enso-ink.webp" alt="" width="34" height="34">Hiro</a>
 <a href="/support">Support</a>
 <a href="/privacy">Privacy</a>
 </nav>
@@ -28,40 +28,77 @@
 <section class="hero">
 <div class="wrap">
 <div>
-<img class="mark" src="/hiro/enso.webp" alt="" width="148" height="148">
 <h1>Modern. Fast.<br>Remote control.</h1>
-<p>For Onkyo and Pioneer receivers and Sonos speakers.</p>
-<span class="soon">Coming soon to the App Store</span>
-<small class="quiet">For iPhone. Free.</small>
+<img class="stroke" src="/hiro/underline.webp" alt="" width="660" height="30">
+<p>One volume for your Onkyo or Pioneer receiver and your Sonos speakers.</p>
+<div class="get">
+<img class="qr" src="/hiro/qr.svg" alt="QR code that opens Hiro in the App Store" width="128" height="128">
+<div><a href="https://apps.apple.com/app/id6852879576?pt=126974970&amp;ct=web-hiro-button&amp;mt=8"><img src="/hiro/app-store.svg" alt="Download on the App Store" height="52"></a>
+<small>For iPhone. Free.</small></div>
 </div>
-<img class="phone" src="/hiro/scenes.webp" width="720" height="1438" alt="Hiro in dark mode, with scenes, a volume dial and every room">
+</div>
+<figure class="film">
+<video class="phone" id="walk" src="/hiro/walk.mp4" poster="/hiro/walk.webp" width="720" height="1566" muted loop playsinline preload="metadata" aria-label="A walk through Hiro: turning the brushed volume dial, setting each room, choosing a scene, seeing what's playing, picking an audio mode, and the same screens in dark mode"></video>
+<figcaption><span id="line" aria-hidden="true">One volume for every room.</span><button id="play" type="button" hidden>Pause</button></figcaption>
+</figure>
 </div>
 </section>
-<section class="feature paper">
+<section class="master">
 <div class="wrap">
-<div class="words"><h2>Every room.<br>One dial.</h2><p class="quiet">Turn up the receiver, its other zones and your Sonos speakers together. Each room keeps its balance, so the kitchen stays quieter than the living room.</p></div>
-<img class="phone" src="/hiro/rooms.webp" width="720" height="1438" alt="The Hiro home screen in light mode: one volume dial above four rooms" loading=lazy>
+<h2>One volume for every room.</h2>
+<p>Turn one dial, and your receiver and Sonos speakers rise and fall together. The kitchen stays quieter than the living room, just the way you set it.</p>
+<div class="try">
+<div class="turn">
+<div id="dial"><input id="master" type="range" min="0" max="100" value="48" aria-label="Master volume, a working example">
+<svg viewBox="0 0 296 305" aria-hidden="true"><clipPath id="ink"><polygon id="ink-edge" points="0,0 155,0 155,142 100,250 0,305"/></clipPath><image href="/hiro/ring.webp" width="296" height="305" preserveAspectRatio="none" opacity=".1"/><image href="/hiro/ring.webp" width="296" height="305" preserveAspectRatio="none" clip-path="url(#ink)"/><polygon id="drop" fill="#be3422" points=""/></svg>
+<span id="level" aria-hidden="true">48</span></div>
+<small>Try it. Slide across the dial.</small>
+</div>
+<ul>
+<li data-room="48" style="--level:48%"><strong>Living Room</strong><b>48</b><small>Onkyo TX-RZ30</small><i style="--line:url(/hiro/line-0.webp)"></i></li>
+<li data-room="26" style="--level:26%"><strong>Kitchen</strong><b>26</b><small>Sonos Era 100 pair</small><i style="--line:url(/hiro/line-1.webp)"></i></li>
+<li data-room="34" style="--level:34%"><strong>Office</strong><b>34</b><small>Sonos Era 300</small><i style="--line:url(/hiro/line-2.webp)"></i></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="daily night">
+<div class="wrap">
+<h2>The remote you reach for twenty times a day.</h2>
+<p>The volume, the source and how it sounds, each a tap or two away. Your receiver's own remote is still there for setup and the deeper menus. Hiro is for everything you do in between.</p>
 </div>
 </section>
 <section class="feature">
 <div class="wrap">
-<div class="words flip"><h2>One tap sets the scene.</h2><p class="quiet">Set things the way you like them and save it. One tap brings back the input, the sound mode and each room's volume. Give every scene a name and a hand-brushed mark.</p></div>
-<img class="phone" src="/hiro/save.webp" width="720" height="1438" alt="Saving a new scene called Sunday Morning, with its mark, input and sound mode" loading=lazy>
+<div class="words flip"><h2>Each room keeps its balance.</h2><p>Long press the dial to set any room by itself, including the receiver's other zones. From then on, the master volume keeps that balance.</p></div>
+<img class="phone" src="/hiro/rooms.webp" width="720" height="1566" alt="The Rooms screen: five rooms, each with a brushstroke for its volume" loading="lazy">
 </div>
 </section>
-<section class="feature paper">
+<section class="feature night">
 <div class="wrap">
-<div class="words"><h2>Know what every sound mode does.</h2><p class="quiet">See which listening modes suit what's playing, what each one does in plain words, and when to use it.</p></div>
-<img class="phone" src="/hiro/modes.webp" width="720" height="1438" alt="The listening mode list explaining Dolby Surround and Atmos" loading=lazy>
+<div class="words"><h2>One tap sets the scene.</h2><p>Set things the way you like them and save it. One tap brings back the source, the audio mode and each room's volume.</p></div>
+<img class="phone" src="/hiro/scenes.webp" width="720" height="1566" alt="Hiro in dark mode, with the Dinner scene chosen and the dial at 30" loading="lazy">
 </div>
 </section>
 <section class="feature">
 <div class="wrap">
-<div class="words flip"><h2>Fine-tune the sound.</h2><p class="quiet">Bass, treble, dialog, center and subwoofer levels, on receivers that offer them.</p></div>
-<img class="phone" src="/hiro/tune.webp" width="720" height="1438" alt="Sound settings with sliders for bass, treble, dialog, center and two subwoofers" loading=lazy>
+<div class="words flip"><h2>Make it your own.</h2><p>Give every scene a name and a hand-brushed mark, and choose the rooms it sets.</p></div>
+<img class="phone" src="/hiro/save.webp" width="720" height="1566" alt="Saving a new scene called Sunday Morning, with its mark, source, audio mode and rooms" loading="lazy">
 </div>
 </section>
-<section class="plain paper">
+<section class="feature">
+<div class="wrap">
+<div class="words"><h2>Know what every mode does.</h2><p>See which audio modes suit what's playing, what each one does in plain words, and when to use it.</p></div>
+<img class="phone" src="/hiro/modes.webp" width="720" height="1566" alt="The audio mode list explaining Dolby Surround and Atmos" loading="lazy">
+</div>
+</section>
+<section class="feature night">
+<div class="wrap">
+<div class="words flip"><h2>Fine-tune the sound.</h2><p>Bass, treble, dialog, center and subwoofer levels, on receivers that offer them.</p></div>
+<img class="phone" src="/hiro/tune.webp" width="720" height="1566" alt="The Sound screen with brushstrokes for bass, treble, dialog and center levels" loading="lazy">
+</div>
+</section>
+<section class="plain">
 <div class="wrap">
 <div><h2>Free.</h2>
 <p>Everything in Hiro is free, and the demo works even without a receiver.</p>
@@ -72,6 +109,7 @@
 </div>
 </section>
 </main>
+<div class="land" aria-hidden="true"><img class="sun" src="/hiro/sun.webp" alt=""><img class="hills" src="/hiro/hills.webp" alt=""></div>
 <footer>
 <div class="wrap">
 <div class="links"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="mailto:support@iloomi.com">support@iloomi.com</a></div>
@@ -79,5 +117,30 @@
 <p class="quiet">© 2026 Iloomi Inc</p>
 </div>
 </footer>
+<script>
+(() => {
+  const film = document.getElementById("walk"), line = document.getElementById("line"), play = document.getElementById("play");
+  // When each part of the film starts, in seconds.
+  const lines = [[0, "One volume for every room."], [4.8, "Long press for each room."], [10, "One tap sets the scene."], [13.4, "See what's playing."], [17.7, "Choose how it sounds."], [27.6, "Ready for movie night."], [33, "One volume for every room."]];
+  let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches, shown = lines[0][1];
+  const start = () => film.play().catch(() => {});
+  const label = () => { play.textContent = film.paused ? "Play" : "Pause"; };
+  play.hidden = false;
+  label();
+  film.addEventListener("play", label);
+  film.addEventListener("pause", label);
+  play.addEventListener("click", () => { stopped = !film.paused; stopped ? film.pause() : start(); });
+  film.addEventListener("timeupdate", () => {
+    const next = lines.findLast(([at]) => film.currentTime >= at)[1];
+    if (next === shown) return;
+    shown = next;
+    line.style.opacity = 0;
+    setTimeout(() => { line.textContent = shown; line.style.opacity = 1; }, 250);
+  });
+  // Plays only while it's on screen.
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) film.pause(); else if (!stopped) start(); }, { threshold: .25 }).observe(film);
+})();
+</script>
+<script src="/hiro/dial.js"></script>
 </body>
 </html>
