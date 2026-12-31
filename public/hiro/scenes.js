@@ -7,13 +7,13 @@
     night: { mark: "moon", title: "Clair de Lune", under: "Claude Debussy", sets: ["Off", "Off", "Off", 8, 6] },
   };
   const get = id => document.getElementById(id);
-  const phone = get("live"), ink = get("live-edge"), drop = get("live-drop"), number = get("live-level"), now = get("live-now"), wave = get("live-wave");
+  const phone = get("live"), ink = get("live-edge"), drop = get("live-drop"), number = morphingNumber(get("live-level")), now = get("live-now"), wave = get("live-wave");
   const tiles = [...phone.querySelectorAll("[data-scene]")], row = tiles[0].parentElement, facts = [...get("sets").querySelectorAll("dd")];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const loudest = sets => Math.max(...sets.filter(Number.isFinite));
   let level = 48, shown = scenes.movie.sets, run = 0;
 
-  const paint = to => { level = to; brushDial(ink, drop, to); number.textContent = Math.round(to); };
+  const paint = to => { level = to; brushDial(ink, drop, to); number(Math.round(to)); };
   const swap = (el, change) => {
     if (still) return change();
     el.style.opacity = 0;

@@ -25,19 +25,19 @@ const brushDial = (() => {
 
 // The app's volume dial: one hand on it moves every room, in proportion.
 (() => {
-  const dial = document.getElementById("dial"), range = document.getElementById("master"), number = document.getElementById("level");
+  const dial = document.getElementById("dial"), range = document.getElementById("master"), number = morphingNumber(document.getElementById("level"));
   const ink = document.getElementById("ink-edge"), drop = document.getElementById("drop");
-  const rooms = [...document.querySelectorAll("[data-room]")].map(el => ({ el, share: el.dataset.room / 48, value: el.querySelector("b") }));
+  const rooms = [...document.querySelectorAll("[data-room]")].map(el => ({ el, share: el.dataset.room / 48, value: morphingNumber(el.querySelector("b")) }));
   let level = 48;
   const paint = to => {
     level = Math.min(100, Math.max(0, to));
     brushDial(ink, drop, level);
     const whole = Math.round(level);
-    number.textContent = whole;
+    number(whole);
     range.value = whole;
     for (const { el, share, value } of rooms) {
       el.style.setProperty("--level", level * share + "%");
-      value.textContent = Math.round(level * share);
+      value(Math.round(level * share));
     }
   };
   paint(level);
