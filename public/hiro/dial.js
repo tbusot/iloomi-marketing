@@ -1,8 +1,5 @@
-// The app's volume dial: one hand on it moves every room, in proportion.
-(() => {
-  const dial = document.getElementById("dial"), range = document.getElementById("master"), number = document.getElementById("level");
-  const ink = document.getElementById("ink-edge"), drop = document.getElementById("drop");
-  const rooms = [...document.querySelectorAll("[data-room]")].map(el => ({ el, share: el.dataset.room / 48, value: el.querySelector("b") }));
+// Paints a dial's ink up to a level, with the red drop at its edge.
+const brushDial = (() => {
   const rad = Math.PI / 180, start = 198;
   const at = (deg, r) => [155 + Math.sin(deg * rad) * r, 142 - Math.cos(deg * rad) * r];
   // How far each bristle runs past the end of the stroke.
@@ -12,9 +9,7 @@
       + 3 * burst(sin(q * .57 + 2 + v * .03), sin(q * 2.3)) - 5 * burst(sin(q * .44 + 4), sin(q * 2.9 + 1));
   };
   const points = list => list.map(p => p.map(n => n.toFixed(1)).join()).join(" ");
-  let level = 48;
-  const paint = to => {
-    level = Math.min(100, Math.max(0, to));
+  return (ink, drop, level) => {
     const end = 196 + 3.4 * level, edge = [[155, 142]];
     for (let d = start; d < end; d += 5) edge.push(at(d, 190));
     for (let q = 190; q >= 60; q -= .8) edge.push(at(Math.max(start, end + bristle(q, level) / q / rad), q));
@@ -25,12 +20,24 @@
       blob.push([x + Math.cos(a) * r, y + Math.sin(a) * r]);
     }
     drop.setAttribute("points", points(blob));
+  };
+})();
+
+// The app's volume dial: one hand on it moves every room, in proportion.
+(() => {
+  const dial = document.getElementById("dial"), range = document.getElementById("master"), number = morphingNumber(document.getElementById("level"));
+  const ink = document.getElementById("ink-edge"), drop = document.getElementById("drop");
+  const rooms = [...document.querySelectorAll("[data-room]")].map(el => ({ el, share: el.dataset.room / 48, value: morphingNumber(el.querySelector("b")) }));
+  let level = 48;
+  const paint = to => {
+    level = Math.min(100, Math.max(0, to));
+    brushDial(ink, drop, level);
     const whole = Math.round(level);
-    number.textContent = whole;
+    number(whole);
     range.value = whole;
     for (const { el, share, value } of rooms) {
       el.style.setProperty("--level", level * share + "%");
-      value.textContent = Math.round(level * share);
+      value(Math.round(level * share));
     }
   };
   paint(level);
