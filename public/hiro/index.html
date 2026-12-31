@@ -93,8 +93,16 @@
 </section>
 <section class="feature night">
 <div class="wrap">
-<div class="words"><h2>One tap sets the scene.</h2><p>Set things the way you like them and save it. One tap brings back the source, the audio mode and each room's volume.</p></div>
-<img class="phone" src="/hiro/scenes.webp" width="720" height="1566" alt="Hiro in dark mode, with the Dinner scene chosen and the dial at 30" loading="lazy">
+<div class="words"><h2>One tap sets the scene.</h2><p>Set things the way you like them and save it. One tap brings back the source, the audio mode and each room's volume.</p>
+<dl id="sets"><div><dt>Source</dt><dd>Apple TV</dd></div><div><dt>Audio mode</dt><dd>Dolby Atmos</dd></div><div><dt>Living Room</dt><dd class="n">48</dd></div><div><dt>Kitchen</dt><dd class="n">14</dd></div><div><dt>Office</dt><dd class="n">10</dd></div></dl>
+<small class="hint">Try it. Tap a scene on the phone.</small><span class="said" id="said" role="status"></span></div>
+<div class="phone live" id="live" role="group" aria-label="Hiro's home screen in dark mode, a working example">
+<img src="/hiro/home-night.webp" width="720" height="1566" alt="">
+<svg class="ring" viewBox="0 0 296 305" aria-hidden="true"><clipPath id="live-ink"><polygon id="live-edge" points="0,0 155,0 155,142 100,250 0,305"/></clipPath><image href="/hiro/ring-night.webp" width="296" height="305" preserveAspectRatio="none" opacity=".12"/><image href="/hiro/ring-night.webp" width="296" height="305" preserveAspectRatio="none" clip-path="url(#live-ink)"/><polygon id="live-drop" fill="#be3422" points=""/></svg>
+<span class="at" id="live-level" aria-hidden="true">48</span>
+<div class="tiles"><button type="button" data-scene="movie" aria-pressed="true"><i style="--mark:url(/hiro/n-play.webp)"></i>Movie Night</button><button type="button" data-scene="dinner" aria-pressed="false"><i style="--mark:url(/hiro/n-bowl.webp)"></i>Dinner</button><button type="button" data-scene="vinyl" aria-pressed="false"><i style="--mark:url(/hiro/n-wave.webp)"></i>Vinyl</button><button type="button" data-scene="night" aria-pressed="false"><i style="--mark:url(/hiro/n-moon.webp)"></i>Good Night</button></div>
+<div class="now" aria-hidden="true"><img src="/hiro/underline.webp" alt=""><svg viewBox="0 0 330 56" preserveAspectRatio="none"><path id="live-wave" d=""/></svg><div id="live-now"><i style="--mark:url(/hiro/n-mountain.webp)"></i><strong>Apple TV</strong><small>Dolby Atmos</small></div></div>
+</div>
 </div>
 </section>
 <section class="feature">
@@ -159,5 +167,6 @@
 })();
 </script>
 <script src="/hiro/dial.js"></script>
+<script src="/hiro/scenes.js"></script>
 </body>
 </html>
