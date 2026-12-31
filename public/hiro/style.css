@@ -174,3 +174,7 @@ footer p { max-width: 46em; }
   .how ul { margin-top: 48px; }
   .split { gap: 36px; margin-top: 56px; }
 }
+
+.family .slab { display: inline-block; text-decoration: none; padding: 15px 60px 17px 46px; background: url(/hiro/slab.webp) center / 100% 100% no-repeat; color: #f6f5ee; font: 400 23px/1.4 Brush, serif; }
+.family .slab:hover { color: #fff; }
+.family #join { margin: 18px 0; }

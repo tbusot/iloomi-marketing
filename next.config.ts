@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
         { source: '/', has: hiroHost, destination: '/hiro/index.html' },
         { source: '/support', has: hiroHost, destination: '/hiro/support.html' },
         { source: '/privacy', has: hiroHost, destination: '/hiro/privacy.html' },
+        { source: '/family', has: hiroHost, destination: '/hiro/family.html' },
+        // Lets links to /family open the app.
+        { source: '/.well-known/apple-app-site-association', has: hiroHost, destination: '/hiro/app-links.json' },
       ],
       afterFiles: [],
       fallback: [],
@@ -19,7 +22,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/:path((?!hiro/|support$|privacy$|_next/|_vercel/|\\.well-known/).+)',
+        source: '/:path((?!hiro/|support$|privacy$|family$|_next/|_vercel/|\\.well-known/).+)',
         has: hiroHost,
         destination: '/',
         permanent: false,

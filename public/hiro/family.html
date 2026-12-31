@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the family | Hiro</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Someone at home is sharing their Hiro scenes with you.">
+<link rel="canonical" href="https://hiro.iloomi.com/family">
+<meta property="og:title" content="Join the family | Hiro">
+<meta property="og:description" content="Someone at home is sharing their Hiro scenes with you.">
+<meta property="og:url" content="https://hiro.iloomi.com/family">
+<meta property="og:image" content="https://hiro.iloomi.com/hiro/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1eb">
+<link rel="icon" href="/hiro/icon.png">
+<link rel="apple-touch-icon" href="/hiro/icon.png">
+<link rel="stylesheet" href="/hiro/style.css">
+</head>
+<body>
+<header class="wrap">
+<nav aria-label="Main">
+<a class="home" href="/"><img src="/hiro/enso-ink.webp" alt="" width="34" height="34"><img class="name" src="/hiro/hiro.svg" alt="Hiro" width="52" height="22"></a>
+<a class="wide" href="/#how">How it works</a>
+<a href="/support">Support</a>
+<a href="/privacy">Privacy</a>
+</nav>
+</header>
+<main>
+<section class="page family"><div class="wrap">
+<h1>Join the family</h1>
+<p>Someone at home is sharing their Hiro scenes with you.</p>
+<h2>First, get Hiro</h2>
+<p>It's free. If you have it already, skip this.</p>
+<p><a href="https://apps.apple.com/app/id6852879576?pt=126974970&amp;ct=family&amp;mt=8"><img src="/hiro/app-store.svg" alt="Download on the App Store" height="52"></a></p>
+<h2>Then come back here</h2>
+<p id="join" hidden><a class="slab">Open Hiro</a></p>
+<p id="scan">Scan the code on their iPhone again, and Hiro will open.</p>
+<p class="quiet">You both need to be on the same Wi-Fi, with Hiro open on their iPhone.</p>
+</div></section>
+</main>
+<script>
+// The part after # says where to find their iPhone. It never leaves this one.
+const code = location.hash.slice(1);
+if (/^[0-9a-f]{12}[\w-]{16}$/.test(code)) {
+  document.querySelector('#join a').href = 'hiro://family#' + code;
+  document.getElementById('join').hidden = false;
+  document.getElementById('scan').hidden = true;
+}
+</script>
+<div class="land" aria-hidden="true"><img class="sun" src="/hiro/sun.webp" alt=""><img class="hills" src="/hiro/hills.webp" alt=""></div>
+<footer>
+<div class="wrap">
+<div class="links"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="mailto:support@iloomi.com">support@iloomi.com</a></div>
+<p class="quiet">Hiro is an independent app, not affiliated with or endorsed by Onkyo, Pioneer or Sonos. Product names belong to their owners. AirPlay, Apple TV, iPhone and App Store are trademarks of Apple Inc.</p>
+<p class="quiet">© 2026 Iloomi Inc</p>
+</div>
+</footer>
+</body>
+</html>
